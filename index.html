@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <title>NY Academy — Learn together</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NY Academy home">
+        <span class="brand-mark">NY</span><span>NY <b>Academy</b></span>
+      </a>
+      <div class="top-actions">
+        <span id="user-label" class="user-label"></span>
+        <button id="signout-btn" class="button ghost hidden">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">LEARN TOGETHER. GO FURTHER.</p>
+          <h1>Your study space.<br><span>Your people.</span></h1>
+          <p class="muted">Study with friends, build better habits, share notes and create learning groups.</p>
+          <div class="feature-pills"><span>Study groups</span><span>Shared notes</span><span>Study sessions</span></div>
+        </div>
+        <div class="panel auth-panel">
+          <div class="auth-tabs">
+            <button class="tab active" data-auth-tab="login">Log in</button>
+            <button class="tab" data-auth-tab="signup">Create account</button>
+          </div>
+          <form id="login-form" class="auth-form">
+            <h2>Welcome back</h2>
+            <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Your password"></label>
+            <button class="button primary full" type="submit">Log in</button>
+          </form>
+          <form id="signup-form" class="auth-form hidden">
+            <h2>Join the academy</h2>
+            <label>Display name<input name="display_name" type="text" maxlength="40" required placeholder="What should we call you?"></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters"></label>
+            <button class="button primary full" type="submit">Create account</button>
+            <p class="tiny muted">Use a display name. Do not put your phone number, address or other private details in your profile.</p>
+          </form>
+          <p id="auth-message" class="notice" role="status"></p>
+        </div>
+      </section>
+
+      <section id="app-view" class="hidden">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR LEARNING SPACE</p><h1 id="welcome-title">Welcome back.</h1><p class="muted">Small steps. Shared progress.</p></div>
+          <button id="new-group-shortcut" class="button primary">＋ Create a group</button>
+        </div>
+        <nav class="nav-tabs" aria-label="Main navigation">
+          <button class="nav-tab active" data-view="overview">Overview</button>
+          <button class="nav-tab" data-view="groups">Study groups</button>
+          <button class="nav-tab" data-view="mygroups">My groups</button>
+        </nav>
+        <div id="status-message" class="notice" role="status"></div>
+        <section id="overview-view" class="content-view">
+          <div class="stats-grid">
+            <article class="stat-card"><span class="muted">My groups</span><strong id="stat-groups">0</strong></article>
+            <article class="stat-card"><span class="muted">Open groups</span><strong id="stat-open">0</strong></article>
+            <article class="stat-card"><span class="muted">My study tasks</span><strong id="stat-tasks">0</strong></article>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">GET STARTED</p><h2>Make today count</h2></div></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-view="groups"><span class="quick-icon">⌕</span><b>Find a study group</b><small>Explore groups by subject.</small></button>
+            <button class="quick-card" id="quick-create"><span class="quick-icon">＋</span><b>Create your group</b><small>Invite others to learn with you.</small></button>
+            <div class="quick-card static-card"><span class="quick-icon">✎</span><b>Share knowledge</b><small>Make notes inside your groups.</small></div>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">YOUR SPACE</p><h2>Recently joined groups</h2></div></div>
+          <div id="recent-groups" class="cards-grid"></div>
+        </section>
+
+        <section id="groups-view" class="content-view hidden">
+          <div class="section-heading"><div><p class="eyebrow">COMMUNITY</p><h2>Explore study groups</h2><p class="muted">Join a public group or create one around a subject you care about.</p></div></div>
+          <div class="toolbar"><input id="group-search" type="search" placeholder="Search groups or subjects…"><button id="show-create" class="button primary">＋ Create group</button></div>
+          <form id="join-private-form" class="inline-form panel"><input name="invite_code" required maxlength="12" minlength="8" autocomplete="off" placeholder="Enter a private group invite code" aria-label="Private group invite code"><button class="button ghost" type="submit">Join private group</button></form>
+          <p id="invite-result" class="notice" role="status"></p>
+          <div id="all-groups" class="cards-grid"></div>
+        </section>
+
+        <section id="mygroups-view" class="content-view hidden">
+          <div class="section-heading"><div><p class="eyebrow">YOUR COMMUNITY</p><h2>My study groups</h2></div></div>
+          <div id="my-groups" class="cards-grid"></div>
+        </section>
+
+        <section id="group-detail-view" class="hidden">
+          <button id="back-groups" class="text-button">← Back to groups</button>
+          <div class="group-hero panel">
+            <div><p class="eyebrow" id="detail-subject">STUDY GROUP</p><h2 id="detail-name"></h2><p id="detail-description" class="muted"></p></div>
+            <div class="group-actions"><span id="detail-visibility" class="pill"></span><button id="create-invite-btn" class="button ghost" type="button">Create invite code</button></div>
+          </div>
+          <div class="nav-tabs sub-tabs">
+            <button class="nav-tab active" data-detail-tab="chat">Chat</button>
+            <button class="nav-tab" data-detail-tab="tasks">Tasks</button>
+            <button class="nav-tab" data-detail-tab="notes">Shared notes</button>
+            <button class="nav-tab" data-detail-tab="sessions">Study sessions</button>
+            <button class="nav-tab hidden" id="reports-tab" data-detail-tab="reports">Reports</button>
+          </div>
+          <p id="group-invite-result" class="notice" role="status"></p>
+          <div id="detail-chat" class="detail-pane">
+            <div class="chat-panel panel">
+              <div class="chat-heading"><div><b>Group conversation</b><p class="muted">Messages are visible to members of this group.</p></div><span class="live-pill"><i></i> Live</span></div>
+              <div id="chat-messages" class="chat-messages" aria-live="polite"><p class="muted">Loading conversation…</p></div>
+              <form id="chat-form" class="chat-compose"><textarea name="content" rows="2" maxlength="2000" required placeholder="Write a message…" aria-label="Message"></textarea><button class="button primary" type="submit">Send</button></form>
+              <p class="tiny muted chat-guidance">Be respectful. Do not share passwords, phone numbers, home addresses or other private information.</p>
+            </div>
+          </div>
+          <div id="detail-tasks" class="detail-pane hidden">
+            <form id="task-form" class="inline-form panel"><input name="title" required maxlength="160" placeholder="Add a study task…"><input name="due_at" type="datetime-local" aria-label="Due date"><button class="button primary">Add task</button></form>
+            <div id="task-list" class="item-list"></div>
+          </div>
+          <div id="detail-notes" class="detail-pane hidden">
+            <form id="note-form" class="panel stack-form"><input name="title" required maxlength="120" placeholder="Note title"><textarea name="content" rows="4" maxlength="20000" placeholder="Write useful notes for your group…"></textarea><button class="button primary">Share note</button></form>
+            <div id="note-list" class="cards-grid"></div>
+          </div>
+          <div id="detail-reports" class="detail-pane hidden"><div class="section-heading"><div><p class="eyebrow">GROUP SAFETY</p><h2>Member reports</h2><p class="muted">Only group admins can see and manage reports.</p></div></div><div id="report-list" class="item-list"></div></div>
+          <div id="detail-sessions" class="detail-pane hidden">
+            <form id="session-form" class="inline-form panel"><input name="title" required maxlength="120" placeholder="Session topic"><input name="starts_at" type="datetime-local" required aria-label="Start time"><input name="duration_minutes" type="number" min="10" max="240" value="45" aria-label="Duration in minutes"><button class="button primary">Schedule</button></form>
+            <div id="session-list" class="item-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer><span>NY Academy</span><span>Learn together. Go further.</span></footer>
+  </div>
+
+  <dialog id="create-dialog" class="dialog">
+    <form id="create-group-form" class="stack-form">
+      <div class="dialog-head"><div><p class="eyebrow">START SOMETHING</p><h2>Create a study group</h2></div><button type="button" id="close-dialog" class="icon-button" aria-label="Close">×</button></div>
+      <label>Group name<input name="name" required minlength="3" maxlength="60" placeholder="e.g. S3 Biology Study Crew"></label>
+      <label>Subject<input name="subject" maxlength="60" placeholder="e.g. Biology, Mathematics, Coding"></label>
+      <label>Description<textarea name="description" rows="3" maxlength="500" placeholder="What will your group learn together?"></textarea></label>
+      <label>Who can join<select name="visibility"><option value="public">Public — learners can discover and join</option><option value="private">Private — members need an invitation</option></select></label>
+      <button class="button primary full">Create group</button>
+    </form>
+  </dialog>
+  <dialog id="report-dialog" class="dialog">
+    <form id="report-form" class="stack-form">
+      <div class="dialog-head"><div><p class="eyebrow">HELP KEEP THE GROUP SAFE</p><h2>Report a message</h2></div><button type="button" id="close-report-dialog" class="icon-button" aria-label="Close">×</button></div>
+      <input type="hidden" name="message_id">
+      <label>Reason<select name="reason" required><option value="spam">Spam</option><option value="bullying">Bullying or harassment</option><option value="unsafe">Unsafe content</option><option value="personal_information">Personal information</option><option value="other">Other</option></select></label>
+      <label>More details (optional)<textarea name="details" rows="3" maxlength="500" placeholder="Tell the group admins what they should review."></textarea></label>
+      <button class="button primary full" type="submit">Send report</button>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
